@@ -1,6 +1,6 @@
 // Edit these at launch.
 window.VIBE = {
-  CA: "",                         // paste the CA here
+  CA: "9TTM7Ex6f3SuB32Tbug3jYQG39N8WLgxtAFKtifpump",
   X_URL: "https://x.com/vibecodingpf",
   SITE: "vibecodingcoin.live",
   BUY_URL: "",                    // leave blank to use pump.fun/coin/<CA>
