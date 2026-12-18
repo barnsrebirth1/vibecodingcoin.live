@@ -114,20 +114,24 @@ nav a.tx:hover{color:var(--ink)}
 .ico{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--room);display:grid;place-items:center;cursor:pointer;color:var(--ink);text-decoration:none;padding:0}
 .ico svg{width:18px;height:18px}
 .ico.on{border-color:var(--lamp);color:var(--lamp)}
+.pbtn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--room);color:var(--ink);font:800 15px var(--body);text-decoration:none}
+.pbtn svg{width:19px;height:19px;color:var(--mint)}
+.pbtn:hover{border-color:var(--mute)}
 .arcbtn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:12px;border:0;background:var(--lamp);color:#2a1a14;font:800 15px var(--body);cursor:pointer}
 .arcbtn svg{width:20px;height:20px}
 .arcbtn:hover{background:#ffbf93}
 @media (max-width:860px){nav .tx{display:none}}
+@media (max-width:640px){.pbtn{width:42px;padding:0;justify-content:center}.pbtn span{display:none}}
+@media (max-width:440px){.mark{font-size:0;gap:0}.pbtn{width:38px;height:38px}}
 @media (max-width:420px){.mark{font-size:20px;gap:8px}.mark .logo{width:34px;height:34px}nav{gap:7px}.ico{width:38px;height:38px}.arcbtn{height:38px;padding:0 12px;font-size:14px}}
-@media (max-width:350px){.mark{font-size:0;gap:0}}
+@media (max-width:440px){.mark{font-size:0!important;gap:0!important}}
 </style>
 <header class="reveal">
   <div class="wrap">
     <a class="mark" href="#top"><span class="logo"><img src="assets/icon.png" alt="" onerror="this.parentNode.textContent='&lt;/&gt;'"></span>vibecoding</a>
     <nav>
-            <a class="tx" href="#prompt">Prompt of the day</a>
-      <a class="tx" href="#buy">How to buy</a>
-      <button class="arcbtn" type="button" data-arcade><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7 10.5v4M5 12.5h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="15.5" cy="11.5" r="1.4" fill="currentColor"/><circle cx="18" cy="14" r="1.4" fill="currentColor"/></svg>Arcade</button>
+            <a class="pbtn" id="promptNav" href="#prompt" aria-label="Prompt of the day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 7.5l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z" fill="currentColor"/></svg><span>Prompt of the day</span></a>
+      <button class="arcbtn" id="arcadeNav" type="button" data-arcade><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7 10.5v4M5 12.5h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="15.5" cy="11.5" r="1.4" fill="currentColor"/><circle cx="18" cy="14" r="1.4" fill="currentColor"/></svg>Arcade</button>
       <button class="ico" id="music" type="button" aria-pressed="false" aria-label="Lo-fi beats" title="Lo-fi beats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="3" y="13" width="5" height="8" rx="2" fill="currentColor"/><rect x="16" y="13" width="5" height="8" rx="2" fill="currentColor"/></svg></button>
       <a class="ico" id="xLink" href="#" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5 21H1.9l7.3-8.3L1.5 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.2 4.7H5.4z" fill="currentColor"/></svg></a>
     </nav>
@@ -320,6 +324,29 @@ footer .row{justify-content:center}
   </div>
 </div>
 
+<!-- ================= 2-STEP TOUR ================= -->
+<style>
+#tour{position:fixed;inset:0;z-index:75;pointer-events:auto}
+#tour .spot{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(15,11,24,.74),0 0 0 3px var(--lamp);transition:all .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#tour .tip{position:fixed;width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--night);border-radius:18px;padding:18px 18px 16px;box-shadow:0 20px 50px rgba(0,0,0,.45);transition:top .35s,left .35s,opacity .25s}
+#tour .tip::before{content:"";position:absolute;top:-9px;left:var(--ax,50%);width:18px;height:18px;background:var(--ink);transform:translateX(-50%) rotate(45deg);border-radius:3px}
+#tour .step{font:800 13px var(--body);color:#6b5b86}
+#tour h3{margin:2px 0 6px;font:800 24px/1.1 var(--display)}
+#tour p{margin:0;font-size:16px;line-height:1.5;color:#3a2d52}
+#tour .tb{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+#tour .skipt{background:none;border:0;color:#6b5b86;font-weight:700;cursor:pointer;padding:8px 4px}
+#tour .next{border:0;background:var(--night);color:var(--ink);border-radius:12px;height:44px;padding:0 20px;font:800 15px var(--body);cursor:pointer}
+</style>
+<div id="tour" class="hidden" role="dialog" aria-modal="true" aria-labelledby="tourH">
+  <div class="spot" id="tourSpot"></div>
+  <div class="tip" id="tourTip">
+    <div class="step" id="tourStep"></div>
+    <h3 id="tourH"></h3>
+    <p id="tourP"></p>
+    <div class="tb"><button class="skipt" id="tourSkip" type="button">Skip</button><button class="next" id="tourNext" type="button"></button></div>
+  </div>
+</div>
+
 <!-- ================= PLAY MODAL ================= -->
 <style>
 #play{position:fixed;inset:0;z-index:90;background:rgba(15,11,24,.78);backdrop-filter:blur(6px);display:grid;place-items:center;padding:14px}
@@ -458,6 +485,40 @@ function setMusic(on){
 }
 $("music").onclick = () => { ac(); setMusic(!musicOn); };
 
+
+/* ---------- 2-step tour ---------- */
+const TOUR = [
+  { el:"promptNav", h:"Prompt of the day", p:"Reply to our post on X with a game or tool you want built. The most-liked reply gets vibecoded and added to the arcade with your name on it.", next:"Next" },
+  { el:"arcadeNav", h:"The arcade", p:"Every game and tool here was vibecoded from one prompt. Want yours in here? Win prompt of the day.", next:"Got it" }
+];
+let tStep = -1;
+function placeTour(){
+  if (tStep < 0) return;
+  const t = $(TOUR[tStep].el); if (!t) return endTour();
+  const r = t.getBoundingClientRect(), pad = 6;
+  Object.assign($("tourSpot").style, { left:(r.left-pad)+"px", top:(r.top-pad)+"px", width:(r.width+pad*2)+"px", height:(r.height+pad*2)+"px" });
+  const tip = $("tourTip"), w = tip.offsetWidth, cx = r.left + r.width/2;
+  let left = Math.min(innerWidth - w - 12, Math.max(12, cx - w*0.75));
+  tip.style.left = left + "px"; tip.style.top = (r.bottom + pad + 16) + "px";
+  tip.style.setProperty("--ax", Math.max(22, Math.min(w-22, cx - left)) + "px");
+}
+function showStep(i){
+  tStep = i; const s = TOUR[i];
+  $("tourStep").textContent = `${i+1} of ${TOUR.length}`; $("tourH").textContent = s.h; $("tourP").textContent = s.p; $("tourNext").textContent = s.next;
+  placeTour(); $("tourNext").focus({ preventScroll:true });
+}
+function endTour(){ tStep = -1; $("tour").classList.add("hidden"); try { localStorage.setItem("vc_tour","1"); } catch(e){} }
+function startTour(){
+  let done = false; try { done = localStorage.getItem("vc_tour") === "1"; } catch(e){}
+  const force = new URLSearchParams(location.search).has("tour");
+  if (done && !force) return;
+  scrollTo(0,0); $("tour").classList.remove("hidden"); showStep(0);
+}
+$("tourNext").onclick = () => tStep < TOUR.length-1 ? showStep(tStep+1) : endTour();
+$("tourSkip").onclick = endTour;
+addEventListener("resize", placeTour);
+addEventListener("keydown", e => { if (tStep >= 0 && e.key === "Escape") endTour(); });
+
 /* ---------- boot: the prompt that builds the site ---------- */
 const PROMPT = "make me a vibecoding coin website. cosy, late night, lo-fi beats, a cat asleep on the keyboard. put an arcade in it. ship it.";
 const LOG = ["reading the vibes", "room.css", "lamp.glow()", "cat.sleep()", "lofi.play()", "arcade/ (4 builds)", "deploy"];
@@ -471,7 +532,7 @@ function finish(){
   const items = [...document.querySelectorAll(".reveal")];
   document.body.classList.add("built");
   items.forEach((el,i) => el.style.transitionDelay = reduce ? "0s" : (Math.min(i, 10) * 70) + "ms");
-  setTimeout(()=>{ $("boot").remove(); items.forEach(el => el.style.transitionDelay = ""); }, 1400);
+  setTimeout(()=>{ $("boot").remove(); items.forEach(el => el.style.transitionDelay = ""); if (location.hash !== "#arcade") startTour(); }, 1400);
 }
 async function build(){
   const my = ++bootRun;
